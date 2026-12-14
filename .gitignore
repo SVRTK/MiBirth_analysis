@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------------------
+# Safety net: participant data must never be committed.
+# Templates/atlases, scans, outputs and clinical spreadsheets stay local.
+# ---------------------------------------------------------------------------
+
+# Input scans, pipeline outputs and app subject folders
+data*/
+outputs*/
+subjects/
+
+# Imaging volumes and arrays (the templates/atlases are not distributed;
+# see the templates README files)
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.h5
+
+# Spreadsheets and private files (may contain participant data)
+*.xlsx
+*.xls
+*_PRIVATE*
+
+# Archives and old copies
+*.zip
+_archive/
+_baseline/
+
+# Python environments and bytecode
+mri_pipeline/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+# Python packages needed to run the cephalopelvic biometry pipeline
+# (run_pipeline.py and the step / QC scripts it calls).
+# Tested with Python 3.14 on Windows 11, with the versions pinned below.
+#
+# Install:
+#   python -m venv venv
+#   venv\Scripts\activate            (Windows)   |   source venv/bin/activate   (Linux/macOS)
+#   pip install -r requirements.txt
+#
+# GPU (optional): the line below installs PyTorch from PyPI, which is CPU-only
+# on Windows. For an NVIDIA GPU, first install the CUDA build of the same
+# version from https://pytorch.org/get-started/locally/ (the version used for
+# the paper was 2.13.0 with CUDA 13.0), e.g.
+#   pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu130
+# then run the pip install command above. The pipeline also runs on CPU.
+
+# Deep learning
+torch==2.13.0
+monai==1.6.0
+# VoxelMorph (PyTorch, dev branch at commit e82b8ef, 17 Aug 2026; reports
+# version 0.3.3), used for pelvis landmark propagation. Pinned to this commit
+# because later dev commits change the API (integrate_disp -> integrate_vec).
+voxelmorph @ https://github.com/voxelmorph/voxelmorph/archive/e82b8ef768dceb4b6e8a9855ba9fa172e91b8c50.zip
+
+# Imaging and numerics
+nibabel==5.4.2
+numpy==2.5.2
+scipy==1.18.1
+pandas==3.0.6
+
+# Optional: records RAM and physical CPU count in the runtime logs
+psutil==7.2.2
