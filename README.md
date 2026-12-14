@@ -243,6 +243,6 @@ If you use this code, please cite:
 
 ## Contact
 
-<!-- TODO: confirm the contact person and email -->
-Yagmur Gerek, Research Department of Early Life Imaging, King's College London.
+Yagmur Gerek and Alena Uus (joint first authors), Research Department of Early Life Imaging,
+King's College London.
 Corresponding author: Mary A. Rutherford (mary.rutherford@kcl.ac.uk).
